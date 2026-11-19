@@ -779,6 +779,12 @@ The same review in `...000074` found and fixed the bigger one:
 `org_can_see_worker()` answering null for outsiders, which let them resolve
 incident reports.
 
+## The map: heading, "here since" and arrival alerts
+
+- **Heading** (`...000079`): `locations.heading` (GPS course, 0–360, nullable) and the `latest_locations` view, for the direction beam. Tests: `tests/circles/10_location_heading.sql` (4 checks).
+- **Here since** (`...000080`): `here_since(user)`, the earliest of the last day's positions after they were last more than 150 m from where they are now. Security invoker, so it reads only rows the caller can already see, and returns a time, never a position. Tests: `tests/circles/11_here_since.sql` (4 checks).
+- **Arrival alerts** (`...000081`): `arrival_watches` (readable only by whoever set them), `create_arrival_watch()` / `cancel_arrival_watch()`, and a trigger on `locations` that fires each watch once ("📍 Ben arrived at Home", "🚶 Ben left …") and lets it lapse after 24 hours. Only about someone whose location the watcher can already see (`can_follow_location`: shared circle, sharing, not hidden from them), checked again at fire time, so ghost mode silences it. In "Download my data". Tests: `tests/circles/12_arrival_watches.sql` (11 checks).
+
 ## Before a demo
 
 Sample data for presenting, and a check that the live project is ready:

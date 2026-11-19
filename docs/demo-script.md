@@ -1,6 +1,6 @@
 # Demo script
 
-About 8 minutes. Before you start, the day of:
+About 9 minutes. Before you start, the day of:
 
 ```bash
 cd backend
@@ -16,9 +16,17 @@ or simulator signed in to the same account.
 Location sharing that people don't turn off: your circle sees you only while
 you share, and at work your managers see you only while you're clocked in.
 
-## 2. Family: the map and SOS (2 min)
+## 2. Family: the map and SOS (3 min)
 
-- Map tab: circle members, battery, weather where they are.
+- Map tab: everyone as a photo pin, the dot exactly on where they are, a
+  beam showing which way someone's moving, saved places as rings.
+- **Tap a circle-mate's pin**: the map glides to them and the card shows
+  "At Home" or "Near …", **here since 9:21 AM · 48 min**, battery and speed.
+  Point out Directions, Message and Save place.
+- **Notify me** → "When … gets to Home": one push when they arrive.
+- **Details** → **Today**: their day as stays and drives. Mention that this
+  look shows up in their "Who's checked on me".
+- 👥 **Show everyone** to zoom back out.
 - Start **Walk me home** to a place; show the countdown (on the lock screen
   in a Live Activity build).
 - Hold **SOS**: the circle is alerted with your location; "Call 911" on the

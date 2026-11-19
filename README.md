@@ -71,7 +71,11 @@ Safe Circle is one account with two kinds of circle:
 
 ### Your circle
 
-- Live map with photos, battery, driving speed and weather where they are; **places** with arrive/leave alerts; **chat** and one-tap **check-ins**; meetup **pins**; **quick status** ("On my way", "Studying").
+- **Live map** with everyone as a photo pin whose dot sits exactly on their position, a **direction beam** while they move, and badges for driving speed, low battery and quick status. Saved **places** show as rings of their arrive/leave area; 👥 frames the whole circle.
+- **Tap someone** and the map glides to them while a card shows where they are ("At Home", "Near 2508 E Johnson Ave"), **how long they've been there**, battery and speed, with Directions, Message, Call, **Save place** and Details.
+- **Notify me**: be told once when someone gets to one of your places, or leaves where they are now.
+- **Today's timeline** on their details: where they stayed and the drives between, with times and distances.
+- **Chat** and one-tap **check-ins**; meetup **pins**; **quick status** ("On my way", "Studying").
 
 ### Work mode, for people who work alone
 
@@ -120,7 +124,7 @@ flowchart LR
         W["💻 Web dashboard<br/>React + Vite"]
     end
     subgraph Supabase
-        DB[("Postgres<br/>row-level security<br/>78 migrations")]
+        DB[("Postgres<br/>row-level security<br/>81 migrations")]
         AU["Auth + Realtime"]
         CR["12 scheduled jobs<br/>SOS escalation, curfews, timers"]
         EF["Edge Functions<br/>push, AI help, billing"]
@@ -148,9 +152,9 @@ Every push runs the whole suite on GitHub Actions, against a fresh database:
 
 | Suite | What it checks | Size |
 |---|---|---|
-| Database security tests | Who can see whose location, curfews, shifts, SOS, billing, as each kind of user | 31 files, ~610 checks |
+| Database security tests | Who can see whose location, curfews, shifts, SOS, billing, as each kind of user | 34 files, ~630 checks |
 | Load test | 302 people and ~113,000 positions; the crew map answers in ~30 ms | 7 timed checks |
-| Mobile app | Screens, logic, accessibility rules, translations, fall detection | 655 tests |
+| Mobile app | Screens, logic, accessibility rules, translations, fall detection | 687 tests |
 | Web dashboard | Logic, accessibility and contrast, translations, the privacy policy | 124 tests |
 | Notifications | Every alert translated correctly for Spanish speakers | Node tests |
 | Tap-through (Maestro) | Sign-in, tabs, check-in, Spanish, clocking in, on a simulator | 6 flows |

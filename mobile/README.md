@@ -976,6 +976,16 @@ rather than hardcoding styles per-screen, and keep the palette in sync
 with the web dashboard's (`web/src/index.css`) so the two clients feel
 related.
 
+## The map: pins, the person card and alerts
+
+- **Photo pins** (`components/MemberPin.tsx`): a photo in a ringed bubble whose tail points into a location dot; the dot is the exact centre of the marker, so every map puts it on the spot. Two iPhone quirks are handled: the marker's outer view has `collapsable={false}` (the new architecture flattens size-only views, and the map then measured the marker from its first child), and `patches/react-native-maps+1.27.2.patch` (applied on `postinstall`) stops the library shifting custom markers up after their first layout. Your own pin follows the phone's live GPS while the Map tab is open. Badges: driving speed, low battery, quick status; a grey ring when stale.
+- **Direction beam**: a soft wedge from the dot toward the GPS course, sent with each location (`locations.heading`, backend `...000079`); only while moving, never on a stale position. If the database lacks the column, pings go without it.
+- **Person card** (`components/MemberCard.tsx`): tap a pin and the map glides to them above the card. "At Home" / "Near <street>" / "Driving near <street>" (the phone's geocoder), "Here since 9:21 AM · 48 min" (`here_since`, backend `...000080`), battery and speed; Directions, Message, Call, Save place (makes their spot one of the circle's places, 150 m) and Details.
+- **Places on the map** (`components/PlaceAreas.tsx`): a faint ring per saved place; its name label shows only for the place the person you tapped is in.
+- **Notify me**: from the card, "When Ben leaves …" or "When Ben gets to Home"; one push when it happens (backend `...000081`), cancellable on the card, lapsing after 24 hours.
+- **Show everyone** (👥 beside the map modes) frames the whole circle.
+- **Today** on a member's details screen (`components/DayTimeline.tsx`, `lib/timeline.ts`): stays of 10+ minutes within 150 m, named after a saved place or the street, and the drives or walks between them.
+
 ## Incident reports
 
 Work tab → "Report a hazard or incident" (workers), or the Incidents and
