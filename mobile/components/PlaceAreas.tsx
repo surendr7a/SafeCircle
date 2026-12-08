@@ -29,6 +29,13 @@ export function placeAt(places: Place[], at: { latitude: number; longitude: numb
   return inside.sort((a, b) => a.radius_meters - b.radius_meters)[0] ?? null;
 }
 
+// Where a place's name label goes: on the bottom edge of its ring, not the
+// middle. The person you've tapped is usually near the middle, and a label
+// there sat right under their live dot.
+export function labelSpot(p: Place): { latitude: number; longitude: number } {
+  return { latitude: p.latitude - p.radius_meters / 111320, longitude: p.longitude };
+}
+
 // Reloaded whenever the Map tab comes back into view, so a place added on the
 // Places screen shows up.
 export function usePlaceAreas(circleId: string | null): { places: Place[]; reload: () => void } {
@@ -74,7 +81,7 @@ export function PlaceAreas({ places, focus }: { places: Place[]; focus: Place | 
       {focus && [focus].map((p) => (
         <Marker
           key={`label-${p.id}`}
-          coordinate={{ latitude: p.latitude, longitude: p.longitude }}
+          coordinate={labelSpot(p)}
           accessibilityLabel={p.name}
           tracksViewChanges={false}
           anchor={{ x: 0.5, y: 0.5 }}
