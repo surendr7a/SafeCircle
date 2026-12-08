@@ -366,7 +366,9 @@ function Action({ icon, label, onPress, primary }: { icon: string; label: string
       <View style={[styles.actionCircle, primary && styles.actionCirclePrimary]}>
         <Text allowFontScaling={false} style={styles.actionIcon}>{icon}</Text>
       </View>
-      <Text style={styles.actionLabel} numberOfLines={1}>{label}</Text>
+      <Text style={styles.actionLabel} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.8}>
+        {label}
+      </Text>
     </Pressable>
   );
 }
@@ -435,17 +437,20 @@ const styles = themed(() => StyleSheet.create({
   chipText: { flexShrink: 1 },
   chipLabel: { fontSize: 13, fontWeight: '800', color: colors.textHeading },
   chipSub: { fontSize: 11.5, color: colors.text },
-  actions: { flexDirection: 'row', justifyContent: 'space-around' },
-  action: { alignItems: 'center', gap: 6, minWidth: 60 },
+  actions: { flexDirection: 'row', gap: 4 },
+  // Each action gets an equal slice of the row, so long labels (Directions, Save place,
+  // or the longer Spanish ones) wrap or shrink inside their own slot instead of
+  // running into the next one.
+  action: { flex: 1, minWidth: 0, alignItems: 'center', gap: 6 },
   actionCircle: {
-    width: 50,
-    height: 50,
-    borderRadius: 25,
+    width: 46,
+    height: 46,
+    borderRadius: 23,
     backgroundColor: colors.tint,
     alignItems: 'center',
     justifyContent: 'center',
   },
   actionCirclePrimary: { backgroundColor: colors.accentFill },
   actionIcon: { fontSize: 21 },
-  actionLabel: { fontSize: 12, fontWeight: '700', color: colors.textHeading },
+  actionLabel: { fontSize: 12, lineHeight: 15, fontWeight: '700', color: colors.textHeading, textAlign: 'center', alignSelf: 'stretch' },
 }));
